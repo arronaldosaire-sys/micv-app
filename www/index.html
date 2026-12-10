@@ -1,308 +1,1547 @@
+<!-- Mi CV - IESTP Vilcanota | Desarrollado por Ronaldo Saire -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14213d">
-<title>Mi CV</title>
-<style>
-:root{
-  --tinta:#14213d; --papel:#ffffff; --fondo:#eef0f4; --acento:#fca311;
-  --texto:#1d2433; --suave:#667085; --linea:#d9dde5; --error:#b42318; --ok:#12805c;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);
-  display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
-header{background:var(--tinta);color:#fff;padding:18px 20px 16px}
-header h1{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;letter-spacing:.2px}
-header p{font-size:13px;opacity:.75;margin-top:2px}
-#aviso{display:none;background:#fff4e0;color:#7a4a00;border-bottom:2px solid var(--acento);padding:10px 20px;font-size:13px;line-height:1.4}
-main{flex:1;overflow-y:auto;padding:16px 16px 24px;-webkit-overflow-scrolling:touch}
-section[hidden]{display:none}
-.tarjeta{background:var(--papel);border-radius:10px;padding:16px;margin-bottom:14px;border:1px solid var(--linea)}
-.tarjeta h2{font-family:Georgia,serif;font-size:17px;margin-bottom:12px;color:var(--tinta)}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px;color:var(--tinta)}
-label:first-of-type{margin-top:0}
-input,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--linea);border-radius:8px;background:#fff;color:var(--texto)}
-textarea{min-height:84px;resize:vertical}
-input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acento);outline-offset:1px;border-color:var(--tinta)}
-.ayuda{font-size:12px;color:var(--suave);margin-top:4px}
-.fila{display:flex;gap:10px}
-.fila>div{flex:1;min-width:0}
-.botones{display:flex;gap:10px;margin-top:16px}
-button{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:8px;padding:13px 16px;cursor:pointer}
-.primario{background:var(--tinta);color:#fff;flex:1}
-.primario:active{background:#0c1528}
-.secundario{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta)}
-.peligro{background:#fff;color:var(--error);border:1.5px solid var(--error)}
-button:disabled{opacity:.55}
-.cv{border-left:5px solid var(--acento)}
-.cv .nombre{font-family:Georgia,serif;font-size:18px;color:var(--tinta)}
-.cv .cargo{color:var(--suave);font-size:14px;margin-top:2px}
-.cv .contacto{font-size:13px;margin-top:8px;line-height:1.5;word-break:break-word}
-.cv .detalle{margin-top:10px;font-size:14px;line-height:1.5;display:none;border-top:1px solid var(--linea);padding-top:10px}
-.cv.abierto .detalle{display:block}
-.cv .detalle h3{font-size:13px;color:var(--tinta);margin:10px 0 2px}
-.cv .detalle h3:first-child{margin-top:0}
-.cv .detalle p{white-space:pre-wrap}
-.cv .acciones{display:flex;gap:8px;margin-top:12px}
-.cv .acciones button{padding:9px 14px;font-size:14px}
-.vacio{text-align:center;color:var(--suave);padding:36px 12px;font-size:15px;line-height:1.5}
-nav{display:flex;background:var(--papel);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;background:none;border-radius:0;color:var(--suave);padding:14px 8px;border-top:3px solid transparent}
-nav button.activo{color:var(--tinta);border-top-color:var(--acento)}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--tinta);color:#fff;
-  padding:12px 14px;border-radius:8px;font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
-#toast.ver{opacity:1}
-#toast.error{background:var(--error)}
-@media (prefers-reduced-motion:reduce){#toast{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14213d">
+  <title>Mi CV - IESTP Vilcanota</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tinta: #14213d;
+      --azul: #1e3a8a;
+      --acento: #fca311;
+      --fondo: #eef0f4;
+      --papel: #ffffff;
+      --texto: #1d2433;
+      --suave: #667085;
+      --linea: #d9dde5;
+      --error: #b42318;
+      --ok: #12805c;
+      --radio: 14px;
+      --sombra: 0 4px 16px rgba(20, 33, 61, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    /* ====== ENCABEZADO INSTITUCIONAL ====== */
+    header {
+      position: relative;
+      background-color: var(--tinta);
+      background-image:
+        linear-gradient(135deg, rgba(20, 33, 61, 0.92), rgba(30, 58, 138, 0.84)),
+        url('local.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      padding: 18px 16px 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(20, 33, 61, 0.18);
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(252, 163, 17, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .local-badge {
+      display: none;
+      align-items: center;
+      background: rgba(252, 163, 17, 0.2);
+      border: 1px solid rgba(252, 163, 17, 0.6);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .local-badge.visible {
+      display: inline-flex;
+    }
+
+    /* ====== CONTENIDO PRINCIPAL ====== */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 14px 26px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    section[hidden] {
+      display: none;
+    }
+
+    /* ====== TARJETAS Y FORMULARIO ====== */
+    .tarjeta {
+      background: var(--papel);
+      border-radius: var(--radio);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--linea);
+      box-shadow: var(--sombra);
+    }
+
+    .tarjeta-titulo {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--tinta);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag-edit {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(252, 163, 17, 0.16);
+      color: #9a5b00;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Foto de perfil */
+    .photo-uploader {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1.5px dashed var(--linea);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .photo-preview {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tinta), var(--azul));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--acento);
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-controls {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .photo-controls p {
+      font-size: 12px;
+      color: var(--suave);
+      margin-bottom: 8px;
+    }
+
+    .photo-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      background: var(--tinta);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .file-label:active {
+      opacity: 0.9;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* Campos */
+    .campo {
+      margin-bottom: 13px;
+    }
+
+    .campo-cab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    label.etiqueta {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tinta);
+    }
+
+    .req {
+      color: var(--error);
+    }
+
+    .contador {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--suave);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .contador.ok {
+      background: #dcfce7;
+      color: var(--ok);
+    }
+
+    .contador.warn {
+      background: #fef2f2;
+      color: var(--error);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="search"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--linea);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--texto);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, button:focus-visible {
+      outline: none;
+      border-color: var(--azul);
+      box-shadow: 0 0 0 3px rgba(252, 163, 17, 0.3);
+    }
+
+    .ayuda {
+      font-size: 11.5px;
+      color: var(--suave);
+      margin-top: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 12px;
+    }
+
+    @media (min-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Botones */
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s, color 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primario {
+      background: linear-gradient(135deg, var(--tinta), var(--azul));
+      color: #ffffff;
+      flex: 1;
+      padding: 13px 16px;
+      font-size: 15px;
+    }
+
+    .btn-secundario {
+      background: #ffffff;
+      color: var(--tinta);
+      border: 1.5px solid var(--linea);
+    }
+
+    .btn-secundario:hover {
+      background: #f8fafc;
+    }
+
+    .btn-acento {
+      background: var(--acento);
+      color: var(--tinta);
+      font-weight: 700;
+    }
+
+    .btn-peligro {
+      background: #fef2f2;
+      color: var(--error);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-peligro.confirmando {
+      background: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .form-acciones {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* ====== BUSCADOR Y LISTA ====== */
+    .buscador-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .buscador-icono {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--suave);
+      pointer-events: none;
+    }
+
+    .buscador-wrap input {
+      padding-left: 38px;
+      background: var(--papel);
+      box-shadow: var(--sombra);
+    }
+
+    .lista-meta {
+      font-size: 12px;
+      color: var(--suave);
+      font-weight: 600;
+      margin: 0 2px 12px;
+    }
+
+    .cv-card {
+      background: var(--papel);
+      border-radius: var(--radio);
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1px solid var(--linea);
+      border-left: 5px solid var(--acento);
+      box-shadow: var(--sombra);
+    }
+
+    .cv-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tinta), var(--azul));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid rgba(252, 163, 17, 0.55);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cv-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cv-nombre {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--tinta);
+      word-break: break-word;
+    }
+
+    .cv-cargo {
+      font-size: 13px;
+      color: var(--azul);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .cv-fecha {
+      font-size: 11px;
+      color: var(--suave);
+      margin-top: 3px;
+    }
+
+    .cv-contacto {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid #eef2f7;
+      font-size: 12.5px;
+      color: var(--suave);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      word-break: break-word;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: #eef2ff;
+      color: var(--tinta);
+      border: 1px solid #c7d2fe;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .cv-detalle {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eef2f7;
+      font-size: 13px;
+      color: var(--texto);
+    }
+
+    .cv-card.abierto .cv-detalle {
+      display: block;
+    }
+
+    .cv-detalle h4 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--azul);
+      margin: 8px 0 3px;
+    }
+
+    .cv-detalle h4:first-child {
+      margin-top: 0;
+    }
+
+    .cv-detalle p {
+      white-space: pre-wrap;
+    }
+
+    .cv-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cv-acciones button {
+      flex: 1;
+      min-width: 88px;
+    }
+
+    .vacio {
+      text-align: center;
+      padding: 40px 18px;
+      background: var(--papel);
+      border-radius: var(--radio);
+      border: 1.5px dashed var(--linea);
+      color: var(--suave);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* ====== PIE DE PÁGINA ====== */
+    .autor-footer {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--linea);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--suave);
+    }
+
+    .autor-footer strong {
+      color: var(--tinta);
+      font-weight: 700;
+    }
+
+    /* ====== NAVEGACIÓN INFERIOR ====== */
+    nav {
+      display: flex;
+      background: var(--papel);
+      border-top: 1px solid var(--linea);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      flex-shrink: 0;
+      box-shadow: 0 -2px 10px rgba(20, 33, 61, 0.05);
+    }
+
+    nav button {
+      flex: 1;
+      border-radius: 0;
+      background: transparent;
+      color: var(--suave);
+      padding: 13px 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-top: 3px solid transparent;
+    }
+
+    nav button.activo {
+      color: var(--tinta);
+      border-top-color: var(--acento);
+      background: #f8fafc;
+    }
+
+    /* ====== MODAL VISTA CV ====== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.abierto {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      background: var(--papel);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      background: var(--tinta);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--linea);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-foot button {
+      flex: 1;
+      min-width: 115px;
+    }
+
+    .cv-hoja {
+      border: 1px solid var(--linea);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--papel);
+    }
+
+    .cv-hoja-head {
+      background: linear-gradient(135deg, var(--tinta), var(--azul));
+      color: #ffffff;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cv-hoja-head .avatar {
+      width: 68px;
+      height: 68px;
+      font-size: 22px;
+      border-color: var(--acento);
+    }
+
+    .cv-hoja-head h2 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .cv-hoja-cargo {
+      font-size: 13.5px;
+      color: #fde68a;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .cv-hoja-contacto {
+      background: #f8fafc;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--linea);
+      font-size: 12.5px;
+      color: var(--texto);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    .cv-hoja-body {
+      padding: 16px 18px;
+    }
+
+    .cv-sec {
+      margin-bottom: 14px;
+    }
+
+    .cv-sec:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-sec h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--azul);
+      font-weight: 800;
+      border-bottom: 2px solid var(--acento);
+      display: inline-block;
+      padding-bottom: 2px;
+      margin-bottom: 7px;
+    }
+
+    .cv-sec p {
+      font-size: 13.5px;
+      color: var(--texto);
+      white-space: pre-wrap;
+    }
+
+    .cv-hoja-foot {
+      padding: 9px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--linea);
+      text-align: right;
+      font-size: 11px;
+      color: var(--suave);
+    }
+
+    /* ====== TOAST ====== */
+    #toast {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--tinta);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+
+    #toast.ver {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #toast.error {
+      background: var(--error);
+    }
+
+    /* ====== IMPRESIÓN / PDF ====== */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .cv-hoja-head {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <h1>Mi CV</h1>
-  <p>Registro de currículum vitae</p>
-</header>
-<div id="aviso">Falta configurar Firebase. Pega tus datos en <b>firebaseConfig</b> dentro de index.html.</div>
-
-<main>
-  <section id="vistaRegistro">
-    <form id="formCV" class="tarjeta" autocomplete="off" novalidate>
-      <h2 id="tituloForm">Nuevo currículum</h2>
-
-      <label for="nombre">Nombre completo *</label>
-      <input id="nombre" type="text" placeholder="Ej. Ana Quispe Mamani" maxlength="80">
-
-      <label for="profesion">Profesión o cargo</label>
-      <input id="profesion" type="text" placeholder="Ej. Técnico en Desarrollo de Sistemas" maxlength="80">
-
-      <div class="fila">
-        <div>
-          <label for="correo">Correo *</label>
-          <input id="correo" type="email" inputmode="email" placeholder="correo@ejemplo.com" maxlength="80">
+  <!-- ENCABEZADO INSTITUCIONAL -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-box">
+          <img src="logo.png" alt="Logo IESTP Vilcanota" onerror="this.style.display='none'; document.getElementById('logoSvg').style.display='block';">
+          <svg id="logoSvg" style="display:none; width:34px; height:34px;" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 3L6 8V17.5C6 25 11.1 31.6 18 33.5C24.9 31.6 30 25 30 17.5V8L18 3Z" fill="#1e3a8a" stroke="#fca311" stroke-width="2.2" stroke-linejoin="round"/>
+            <text x="18" y="22.5" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="0.5">IV</text>
+          </svg>
         </div>
-        <div>
-          <label for="telefono">Celular *</label>
-          <input id="telefono" type="tel" inputmode="tel" placeholder="9XXXXXXXX" maxlength="15">
+        <div class="brand-text">
+          <h1>Mi CV</h1>
+          <p>IESTP Vilcanota · Registro de currículum vitae</p>
         </div>
       </div>
+      <span class="local-badge" id="localBadge">Modo local</span>
+    </div>
+  </header>
 
-      <label for="ciudad">Ciudad</label>
-      <input id="ciudad" type="text" placeholder="Ej. Sicuani, Cusco" maxlength="60">
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <div class="container">
 
-      <label for="perfil">Perfil personal</label>
-      <textarea id="perfil" placeholder="Cuéntanos quién eres en 2 o 3 líneas" maxlength="400"></textarea>
+      <!-- PESTAÑA REGISTRAR / EDITAR -->
+      <section id="vistaRegistro">
+        <form id="formCV" class="tarjeta" autocomplete="off" novalidate>
+          <div class="tarjeta-titulo">
+            <span id="tituloForm">Nuevo currículum</span>
+            <span id="tagEdit" class="tag-edit" hidden>Editando</span>
+          </div>
 
-      <label for="educacion">Educación</label>
-      <textarea id="educacion" placeholder="Institución, carrera y año" maxlength="400"></textarea>
+          <!-- Foto de perfil opcional -->
+          <div class="photo-uploader">
+            <div class="photo-preview" id="photoPreview">CV</div>
+            <div class="photo-controls">
+              <p>Foto de perfil opcional (se optimiza automáticamente).</p>
+              <div class="photo-btns">
+                <label class="file-label" for="fotoInput">Elegir foto</label>
+                <input id="fotoInput" type="file" accept="image/*">
+                <button type="button" id="btnQuitarFoto" class="btn-secundario btn-sm" hidden>Quitar foto</button>
+              </div>
+            </div>
+          </div>
 
-      <label for="experiencia">Experiencia laboral</label>
-      <textarea id="experiencia" placeholder="Lugar, puesto y periodo" maxlength="600"></textarea>
+          <div class="campo">
+            <div class="campo-cab">
+              <label class="etiqueta" for="nombre">Nombre completo <span class="req">*</span></label>
+            </div>
+            <input id="nombre" type="text" maxlength="80" placeholder="Ej. Ana Quispe Mamani" oninput="this.value = this.value.replace(/[0-9]/g, '')">
+          </div>
 
-      <label for="habilidades">Habilidades</label>
-      <input id="habilidades" type="text" placeholder="Ej. PHP, MySQL, Excel, trabajo en equipo" maxlength="200">
-      <p class="ayuda">Sepáralas con comas.</p>
+          <div class="campo">
+            <div class="campo-cab">
+              <label class="etiqueta" for="profesion">Profesión o cargo</label>
+            </div>
+            <input id="profesion" type="text" maxlength="80" placeholder="Ej. Técnico en Desarrollo de Sistemas">
+          </div>
 
-      <div class="botones">
-        <button type="button" id="btnCancelar" class="secundario" hidden>Cancelar</button>
-        <button type="submit" id="btnGuardar" class="primario">Guardar currículum</button>
+          <div class="grid-2">
+            <div class="campo">
+              <div class="campo-cab">
+                <label class="etiqueta" for="correo">Correo <span class="req">*</span></label>
+              </div>
+              <input id="correo" type="email" inputmode="email" maxlength="80" placeholder="correo@ejemplo.com" oninput="this.value = this.value.replace(/\s+/g, '').toLowerCase()">
+            </div>
+
+            <div class="campo">
+              <div class="campo-cab">
+                <label class="etiqueta" for="telefono">Celular <span class="req">*</span></label>
+                <span class="contador" id="telContador">0/9 dígitos</span>
+              </div>
+              <input id="telefono" type="tel" inputmode="numeric" maxlength="9" placeholder="9XXXXXXXX" oninput="this.value = this.value.replace(/\D/g, '')">
+            </div>
+          </div>
+
+          <div class="campo">
+            <div class="campo-cab">
+              <label class="etiqueta" for="ciudad">Ciudad</label>
+            </div>
+            <input id="ciudad" type="text" maxlength="60" placeholder="Ej. Sicuani, Cusco" oninput="this.value = this.value.replace(/[0-9]/g, '')">
+          </div>
+
+          <div class="campo">
+            <div class="campo-cab">
+              <label class="etiqueta" for="perfil">Perfil personal</label>
+            </div>
+            <textarea id="perfil" maxlength="400" placeholder="Cuéntanos quién eres en 2 o 3 líneas"></textarea>
+          </div>
+
+          <div class="campo">
+            <div class="campo-cab">
+              <label class="etiqueta" for="educacion">Educación</label>
+            </div>
+            <textarea id="educacion" maxlength="400" placeholder="Institución, carrera y año"></textarea>
+          </div>
+
+          <div class="campo">
+            <div class="campo-cab">
+              <label class="etiqueta" for="experiencia">Experiencia laboral</label>
+            </div>
+            <textarea id="experiencia" maxlength="600" placeholder="Lugar, puesto y periodo"></textarea>
+          </div>
+
+          <div class="campo">
+            <div class="campo-cab">
+              <label class="etiqueta" for="habilidades">Habilidades</label>
+            </div>
+            <input id="habilidades" type="text" maxlength="200" placeholder="Ej. PHP, MySQL, Excel, trabajo en equipo">
+            <p class="ayuda">Sepáralas con comas.</p>
+          </div>
+
+          <div class="form-acciones">
+            <button type="button" id="btnCancelar" class="btn-secundario" hidden>Cancelar</button>
+            <button type="submit" id="btnGuardar" class="btn-primario">Guardar currículum</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PESTAÑA MIS CURRÍCULUMS -->
+      <section id="vistaLista" hidden>
+        <div class="buscador-wrap">
+          <svg class="buscador-icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="buscador" type="search" placeholder="Buscar por nombre, profesión, ciudad o habilidades…">
+        </div>
+        <div id="contadorLista" class="lista-meta"></div>
+        <div id="lista"></div>
+      </section>
+
+      <!-- PIE DE PÁGINA DISCRETO -->
+      <footer class="autor-footer">
+        Desarrollado por <strong>Ronaldo Saire</strong> · © 2026
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR -->
+  <nav>
+    <button id="tabRegistro" class="activo" type="button">Registrar</button>
+    <button id="tabLista" type="button">Mis currículums</button>
+  </nav>
+
+  <!-- MODAL VISTA CV -->
+  <div class="modal-backdrop" id="modalCV" role="dialog" aria-modal="true" aria-labelledby="modalCVTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalCVTitle">Vista previa del currículum</h3>
+        <button type="button" class="modal-close" id="btnCerrarCV">Cerrar</button>
       </div>
-    </form>
-  </section>
-
-  <section id="vistaLista" hidden>
-    <div id="lista"></div>
-  </section>
-</main>
-
-<nav>
-  <button id="tabRegistro" class="activo" type="button">Registrar</button>
-  <button id="tabLista" type="button">Mis currículums</button>
-</nav>
-<div id="toast" role="status" aria-live="polite"></div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, push, get, update, remove }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-/* ====== 1) PEGA AQUÍ LA CONFIGURACIÓN DE TU PROYECTO FIREBASE ====== */
-const firebaseConfig = {
-  apiKey: "AIzaSyCXQC2_aMLKsNZHfanRlrrdsnWvvxKVgwU",
-  authDomain: "micv-a2a8f.firebaseapp.com",
-  databaseURL: "https://micv-a2a8f-default-rtdb.firebaseio.com",
-  projectId: "micv-a2a8f",
-  storageBucket: "micv-a2a8f.firebasestorage.app",
-  messagingSenderId: "702068121543",
-  appId: "1:702068121543:web:14a4a42affd635bc3343e2"
-};
-/* =================================================================== */
-
-const configurado = !firebaseConfig.apiKey.startsWith("PEGA");
-let db = null;
-if (configurado) {
-  db = getDatabase(initializeApp(firebaseConfig));
-} else {
-  document.getElementById("aviso").style.display = "block";
-}
-
-const $ = (id) => document.getElementById(id);
-const campos = ["nombre","profesion","correo","telefono","ciudad","perfil","educacion","experiencia","habilidades"];
-let editandoId = null;
-let cache = [];
-
-function aviso(texto, esError){
-  const t = $("toast");
-  t.textContent = texto;
-  t.className = "ver" + (esError ? " error" : "");
-  clearTimeout(aviso.id);
-  aviso.id = setTimeout(() => t.className = "", 2600);
-}
-
-function esc(s){
-  const d = document.createElement("div");
-  d.textContent = s ?? "";
-  return d.innerHTML;
-}
-
-function mostrar(vista){
-  $("vistaRegistro").hidden = vista !== "registro";
-  $("vistaLista").hidden = vista !== "lista";
-  $("tabRegistro").classList.toggle("activo", vista === "registro");
-  $("tabLista").classList.toggle("activo", vista === "lista");
-  if (vista === "lista") cargarLista();
-  document.querySelector("main").scrollTop = 0;
-}
-
-function leerFormulario(){
-  const datos = {};
-  campos.forEach(c => datos[c] = $(c).value.trim());
-  return datos;
-}
-
-function limpiarFormulario(){
-  campos.forEach(c => $(c).value = "");
-  editandoId = null;
-  $("tituloForm").textContent = "Nuevo currículum";
-  $("btnGuardar").textContent = "Guardar currículum";
-  $("btnCancelar").hidden = true;
-}
-
-function validar(d){
-  if (!d.nombre) return "Escribe tu nombre completo.";
-  if (!/^\S+@\S+\.\S+$/.test(d.correo)) return "Escribe un correo válido.";
-  if (d.telefono.replace(/\D/g,"").length < 7) return "Escribe un celular válido.";
-  return null;
-}
-
-$("formCV").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (!configurado) return aviso("Primero configura Firebase en index.html.", true);
-  const datos = leerFormulario();
-  const error = validar(datos);
-  if (error) return aviso(error, true);
-
-  const btn = $("btnGuardar");
-  btn.disabled = true;
-  try {
-    if (editandoId) {
-      await update(ref(db, "curriculums/" + editandoId), datos);
-      aviso("Currículum actualizado.");
-    } else {
-      await push(ref(db, "curriculums"), { ...datos, creado: Date.now() });
-      aviso("Currículum guardado.");
-    }
-    limpiarFormulario();
-    mostrar("lista");
-  } catch (err) {
-    console.error(err);
-    aviso("No se pudo guardar. Revisa tu conexión y las reglas de la base de datos.", true);
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-$("btnCancelar").addEventListener("click", () => { limpiarFormulario(); mostrar("lista"); });
-$("tabRegistro").addEventListener("click", () => mostrar("registro"));
-$("tabLista").addEventListener("click", () => mostrar("lista"));
-
-async function cargarLista(){
-  const cont = $("lista");
-  if (!configurado){
-    cont.innerHTML = '<div class="vacio">Configura Firebase para ver los currículums guardados.</div>';
-    return;
-  }
-  cont.innerHTML = '<div class="vacio">Cargando…</div>';
-  try {
-    const snap = await get(ref(db, "curriculums"));
-    const datos = snap.val() || {};
-    cache = Object.entries(datos).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.creado || 0) - (a.creado || 0));
-    pintarLista();
-  } catch (err) {
-    console.error(err);
-    cont.innerHTML = '<div class="vacio">No se pudo cargar la lista. Revisa tu conexión y las reglas de la base de datos.</div>';
-  }
-}
-
-function pintarLista(){
-  const cont = $("lista");
-  if (!cache.length){
-    cont.innerHTML = '<div class="vacio">Aún no hay currículums.<br>Registra el primero en la pestaña Registrar.</div>';
-    return;
-  }
-  cont.innerHTML = cache.map(c => `
-    <article class="tarjeta cv" data-id="${esc(c.id)}">
-      <div class="nombre">${esc(c.nombre)}</div>
-      <div class="cargo">${esc(c.profesion) || "Sin profesión indicada"}</div>
-      <div class="contacto">${esc(c.correo)}<br>${esc(c.telefono)}${c.ciudad ? " · " + esc(c.ciudad) : ""}</div>
-      <div class="detalle">
-        ${c.perfil ? `<h3>Perfil</h3><p>${esc(c.perfil)}</p>` : ""}
-        ${c.educacion ? `<h3>Educación</h3><p>${esc(c.educacion)}</p>` : ""}
-        ${c.experiencia ? `<h3>Experiencia</h3><p>${esc(c.experiencia)}</p>` : ""}
-        ${c.habilidades ? `<h3>Habilidades</h3><p>${esc(c.habilidades)}</p>` : ""}
+      <div class="modal-body">
+        <div class="cv-hoja" id="printArea"></div>
       </div>
-      <div class="acciones">
-        <button class="secundario" data-accion="ver">Ver más</button>
-        <button class="secundario" data-accion="editar">Editar</button>
-        <button class="peligro" data-accion="borrar">Eliminar</button>
+      <div class="modal-foot">
+        <button type="button" class="btn-acento" id="btnCompartir">Compartir</button>
+        <button type="button" class="btn-secundario" id="btnCopiar">Copiar texto</button>
+        <button type="button" class="btn-secundario" id="btnImprimir">Imprimir / PDF</button>
       </div>
-    </article>`).join("");
-}
+    </div>
+  </div>
 
-$("lista").addEventListener("click", async (e) => {
-  const btn = e.target.closest("button[data-accion]");
-  if (!btn) return;
-  const tarjeta = btn.closest(".cv");
-  const id = tarjeta.dataset.id;
-  const cv = cache.find(x => x.id === id);
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite"></div>
 
-  if (btn.dataset.accion === "ver"){
-    const abierto = tarjeta.classList.toggle("abierto");
-    btn.textContent = abierto ? "Ver menos" : "Ver más";
-  }
-  if (btn.dataset.accion === "editar"){
-    campos.forEach(c => $(c).value = cv[c] || "");
-    editandoId = id;
-    $("tituloForm").textContent = "Editar currículum";
-    $("btnGuardar").textContent = "Actualizar currículum";
-    $("btnCancelar").hidden = false;
-    mostrar("registro");
-  }
-  if (btn.dataset.accion === "borrar"){
-    if (!confirm("¿Eliminar el currículum de " + cv.nombre + "?")) return;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, get, update, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    /* ====== CONFIGURACIÓN FIREBASE ====== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCXQC2_aMLKsNZHfanRlrrdsnWvvxKVgwU",
+      authDomain: "micv-a2a8f.firebaseapp.com",
+      databaseURL: "https://micv-a2a8f-default-rtdb.firebaseio.com",
+      projectId: "micv-a2a8f",
+      storageBucket: "micv-a2a8f.firebasestorage.app",
+      messagingSenderId: "702068121543",
+      appId: "1:702068121543:web:14a4a42affd635bc3343e2"
+    };
+
+    const STORAGE_KEY = "micv_iestp_vilcanota_backup";
+    let db = null;
+    let modoLocal = false;
+
     try {
-      await remove(ref(db, "curriculums/" + id));
-      cache = cache.filter(x => x.id !== id);
-      pintarLista();
-      aviso("Currículum eliminado.");
-    } catch (err) {
-      console.error(err);
-      aviso("No se pudo eliminar.", true);
+      db = getDatabase(initializeApp(firebaseConfig));
+    } catch {
+      activarModoLocal();
     }
-  }
-});
-</script>
+
+    function activarModoLocal() {
+      modoLocal = true;
+      document.getElementById("localBadge").classList.add("visible");
+    }
+
+    /* ====== UTILIDADES ====== */
+    const $ = (id) => document.getElementById(id);
+    const campos = ["nombre", "profesion", "correo", "telefono", "ciudad", "perfil", "educacion", "experiencia", "habilidades"];
+
+    let cache = [];
+    let editandoId = null;
+    let fotoBase64 = "";
+    let cvActualModal = null;
+    const timersBorrar = new Map();
+
+    function aviso(texto, esError = false) {
+      const t = $("toast");
+      t.textContent = texto;
+      t.className = "ver" + (esError ? " error" : "");
+      clearTimeout(aviso.id);
+      aviso.id = setTimeout(() => { t.className = ""; }, 2800);
+    }
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s ?? "";
+      return d.innerHTML;
+    }
+
+    function iniciales(nombre) {
+      const partes = (nombre || "").trim().split(/\s+/).filter(Boolean);
+      if (!partes.length) return "CV";
+      return (partes[0][0] + (partes[1] ? partes[1][0] : "")).toUpperCase();
+    }
+
+    function fechaLegible(date = new Date()) {
+      const p = (n) => String(n).padStart(2, "0");
+      return `${p(date.getDate())}/${p(date.getMonth() + 1)}/${date.getFullYear()} ${p(date.getHours())}:${p(date.getMinutes())}`;
+    }
+
+    function leerLocal() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function guardarLocal(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      } catch {
+        // Ignorar si no hay espacio en localStorage
+      }
+    }
+
+    /* ====== CONTADOR DE CELULAR ====== */
+    function actualizarContadorTel() {
+      const val = $("telefono").value.replace(/\D/g, "");
+      const c = $("telContador");
+      c.textContent = `${val.length}/9 dígitos`;
+      c.className = "contador";
+      if (val.length === 9 && val.startsWith("9")) {
+        c.classList.add("ok");
+      } else if (val.length > 0 && !val.startsWith("9")) {
+        c.classList.add("warn");
+      }
+    }
+
+    $("telefono").addEventListener("input", actualizarContadorTel);
+
+    /* ====== FOTO DE PERFIL (MÁX 300px, JPEG 0.72) ====== */
+    function pintarPreviewFoto() {
+      const box = $("photoPreview");
+      if (fotoBase64) {
+        box.innerHTML = `<img src="${fotoBase64}" alt="Foto de perfil">`;
+        $("btnQuitarFoto").hidden = false;
+      } else {
+        box.textContent = iniciales($("nombre").value);
+        $("btnQuitarFoto").hidden = true;
+      }
+    }
+
+    $("nombre").addEventListener("input", () => {
+      if (!fotoBase64) pintarPreviewFoto();
+    });
+
+    $("fotoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        aviso("Selecciona una imagen válida.", true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 300;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > max) {
+            h = Math.round((h * max) / w);
+            w = max;
+          } else if (h > max) {
+            w = Math.round((w * max) / h);
+            h = max;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          fotoBase64 = canvas.toDataURL("image/jpeg", 0.72);
+          pintarPreviewFoto();
+          aviso("Foto cargada y optimizada.");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $("btnQuitarFoto").addEventListener("click", () => {
+      fotoBase64 = "";
+      $("fotoInput").value = "";
+      pintarPreviewFoto();
+    });
+
+    /* ====== NAVEGACIÓN ====== */
+    function mostrar(vista) {
+      $("vistaRegistro").hidden = vista !== "registro";
+      $("vistaLista").hidden = vista !== "lista";
+      $("tabRegistro").classList.toggle("activo", vista === "registro");
+      $("tabLista").classList.toggle("activo", vista === "lista");
+      if (vista === "lista") cargarLista();
+      document.querySelector("main").scrollTop = 0;
+    }
+
+    $("tabRegistro").addEventListener("click", () => mostrar("registro"));
+    $("tabLista").addEventListener("click", () => mostrar("lista"));
+
+    /* ====== FORMULARIO Y VALIDACIÓN ====== */
+    function leerFormulario() {
+      const datos = {};
+      campos.forEach((c) => { datos[c] = $(c).value.trim(); });
+      datos.correo = datos.correo.replace(/\s+/g, "").toLowerCase();
+      datos.telefono = datos.telefono.replace(/\D/g, "");
+      datos.foto = fotoBase64 || "";
+      return datos;
+    }
+
+    function limpiarFormulario() {
+      campos.forEach((c) => { $(c).value = ""; });
+      fotoBase64 = "";
+      $("fotoInput").value = "";
+      editandoId = null;
+      $("tituloForm").textContent = "Nuevo currículum";
+      $("tagEdit").hidden = true;
+      $("btnGuardar").textContent = "Guardar currículum";
+      $("btnCancelar").hidden = true;
+      actualizarContadorTel();
+      pintarPreviewFoto();
+    }
+
+    function validar(d) {
+      if (!d.nombre) return "Escribe tu nombre completo.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) return "Escribe un correo válido.";
+      if (!/^9\d{8}$/.test(d.telefono)) return "El celular debe tener 9 dígitos y empezar con 9.";
+      return null;
+    }
+
+    async function obtenerRegistrosActuales() {
+      if (!modoLocal && db) {
+        try {
+          const snap = await get(ref(db, "curriculums"));
+          const raw = snap.val() || {};
+          const arr = Object.entries(raw)
+            .map(([id, v]) => ({ id, ...v }))
+            .sort((a, b) => (b.creado || 0) - (a.creado || 0));
+          cache = arr;
+          guardarLocal(arr);
+          return arr;
+        } catch {
+          activarModoLocal();
+        }
+      }
+      cache = leerLocal().sort((a, b) => (b.creado || 0) - (a.creado || 0));
+      return cache;
+    }
+
+    $("formCV").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const datos = leerFormulario();
+      const error = validar(datos);
+      if (error) return aviso(error, true);
+
+      const btn = $("btnGuardar");
+      btn.disabled = true;
+
+      try {
+        // Validación anti-duplicados (correo y celular)
+        const existentes = await obtenerRegistrosActuales();
+        const dupCorreo = existentes.find((x) => x.id !== editandoId && (x.correo || "").toLowerCase() === datos.correo);
+        if (dupCorreo) {
+          aviso("Ya existe un currículum registrado con ese correo.", true);
+          return;
+        }
+        const dupTel = existentes.find((x) => x.id !== editandoId && (x.telefono || "").replace(/\D/g, "") === datos.telefono);
+        if (dupTel) {
+          aviso("Ya existe un currículum registrado con ese celular.", true);
+          return;
+        }
+
+        const ahoraStr = fechaLegible();
+
+        if (!modoLocal && db) {
+          try {
+            if (editandoId) {
+              await update(ref(db, "curriculums/" + editandoId), { ...datos, actualizado: ahoraStr });
+              aviso("Currículum actualizado.");
+            } else {
+              await push(ref(db, "curriculums"), { ...datos, creado: Date.now(), fecha: ahoraStr });
+              aviso("Currículum guardado.");
+            }
+          } catch {
+            activarModoLocal();
+            guardarEnLocal(datos, ahoraStr);
+          }
+        } else {
+          guardarEnLocal(datos, ahoraStr);
+        }
+
+        limpiarFormulario();
+        mostrar("lista");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function guardarEnLocal(datos, ahoraStr) {
+      const lista = leerLocal();
+      if (editandoId) {
+        const idx = lista.findIndex((x) => x.id === editandoId);
+        if (idx >= 0) lista[idx] = { ...lista[idx], ...datos, actualizado: ahoraStr };
+        aviso("Actualizado en modo local.");
+      } else {
+        lista.unshift({ id: "local_" + Date.now(), ...datos, creado: Date.now(), fecha: ahoraStr });
+        aviso("Guardado en modo local.");
+      }
+      guardarLocal(lista);
+    }
+
+    $("btnCancelar").addEventListener("click", () => {
+      limpiarFormulario();
+      mostrar("lista");
+    });
+
+    /* ====== LISTA Y BUSCADOR ====== */
+    async function cargarLista() {
+      $("lista").innerHTML = '<div class="vacio">Cargando currículums…</div>';
+      $("contadorLista").textContent = "";
+      await obtenerRegistrosActuales();
+      pintarLista();
+    }
+
+    function pintarLista() {
+      const cont = $("lista");
+      const meta = $("contadorLista");
+      const q = $("buscador").value.trim().toLowerCase();
+
+      const filtrados = cache.filter((c) => {
+        if (!q) return true;
+        const texto = [c.nombre, c.profesion, c.ciudad, c.habilidades].join(" ").toLowerCase();
+        return texto.includes(q);
+      });
+
+      meta.textContent = cache.length
+        ? `${filtrados.length} de ${cache.length} currículum${cache.length === 1 ? "" : "s"}`
+        : "";
+
+      if (!filtrados.length) {
+        cont.innerHTML = cache.length
+          ? '<div class="vacio">No se encontraron currículums con esa búsqueda.</div>'
+          : '<div class="vacio">Aún no hay currículums.<br>Registra el primero en la pestaña <b>Registrar</b>.</div>';
+        return;
+      }
+
+      cont.innerHTML = filtrados.map((c) => {
+        const skills = (c.habilidades || "").split(",").map((s) => s.trim()).filter(Boolean);
+        return `
+          <article class="cv-card" data-id="${esc(c.id)}">
+            <div class="cv-top">
+              <div class="avatar">
+                ${c.foto ? `<img src="${esc(c.foto)}" alt="Foto">` : esc(iniciales(c.nombre))}
+              </div>
+              <div class="cv-meta">
+                <div class="cv-nombre">${esc(c.nombre)}</div>
+                <div class="cv-cargo">${esc(c.profesion) || "Sin profesión indicada"}</div>
+                ${c.fecha ? `<div class="cv-fecha">Registrado: ${esc(c.fecha)}</div>` : ""}
+              </div>
+            </div>
+            <div class="cv-contacto">
+              <span>✉ ${esc(c.correo)}</span>
+              <span>📞 ${esc(c.telefono)}</span>
+              ${c.ciudad ? `<span>📍 ${esc(c.ciudad)}</span>` : ""}
+            </div>
+            ${skills.length ? `<div class="chips">${skills.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>` : ""}
+            <div class="cv-detalle">
+              ${c.perfil ? `<h4>Perfil personal</h4><p>${esc(c.perfil)}</p>` : ""}
+              ${c.educacion ? `<h4>Educación</h4><p>${esc(c.educacion)}</p>` : ""}
+              ${c.experiencia ? `<h4>Experiencia laboral</h4><p>${esc(c.experiencia)}</p>` : ""}
+            </div>
+            <div class="cv-acciones">
+              <button type="button" class="btn-secundario btn-sm" data-accion="detalle">Ver más</button>
+              <button type="button" class="btn-acento btn-sm" data-accion="vista">Vista CV</button>
+              <button type="button" class="btn-secundario btn-sm" data-accion="editar">Editar</button>
+              <button type="button" class="btn-peligro btn-sm" data-accion="borrar">Eliminar</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    $("buscador").addEventListener("input", pintarLista);
+
+    /* ====== ACCIONES DE TARJETA (BORRADO EN 2 TOQUES SIN confirm()) ====== */
+    $("lista").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-accion]");
+      if (!btn) return;
+      const card = btn.closest(".cv-card");
+      const id = card.dataset.id;
+      const cv = cache.find((x) => x.id === id);
+      if (!cv) return;
+
+      const accion = btn.dataset.accion;
+
+      if (accion === "detalle") {
+        const abierto = card.classList.toggle("abierto");
+        btn.textContent = abierto ? "Ver menos" : "Ver más";
+      } else if (accion === "vista") {
+        abrirVistaCV(cv);
+      } else if (accion === "editar") {
+        campos.forEach((c) => { $(c).value = cv[c] || ""; });
+        fotoBase64 = cv.foto || "";
+        editandoId = id;
+        $("tituloForm").textContent = "Editar currículum";
+        $("tagEdit").hidden = false;
+        $("btnGuardar").textContent = "Actualizar currículum";
+        $("btnCancelar").hidden = false;
+        actualizarContadorTel();
+        pintarPreviewFoto();
+        mostrar("registro");
+      } else if (accion === "borrar") {
+        // Primer toque: pide confirmación en el mismo botón durante 4 segundos
+        if (btn.dataset.confirmar !== "1") {
+          btn.dataset.confirmar = "1";
+          btn.textContent = "¿Confirmar?";
+          btn.classList.add("confirmando");
+          clearTimeout(timersBorrar.get(id));
+          timersBorrar.set(id, setTimeout(() => {
+            btn.dataset.confirmar = "0";
+            btn.textContent = "Eliminar";
+            btn.classList.remove("confirmando");
+            timersBorrar.delete(id);
+          }, 4000));
+          return;
+        }
+
+        // Segundo toque dentro de los 4 segundos: elimina el registro
+        clearTimeout(timersBorrar.get(id));
+        timersBorrar.delete(id);
+        btn.disabled = true;
+
+        if (!modoLocal && db) {
+          try {
+            await remove(ref(db, "curriculums/" + id));
+          } catch {
+            activarModoLocal();
+          }
+        }
+
+        cache = cache.filter((x) => x.id !== id);
+        guardarLocal(cache);
+        pintarLista();
+        aviso("Currículum eliminado.");
+      }
+    });
+
+    /* ====== MODAL VISTA CV, COMPARTIR, COPIAR E IMPRIMIR ====== */
+    function textoFormateadoCV(c) {
+      return [
+        `*CURRÍCULUM VITAE*`,
+        `*${c.nombre}*`,
+        c.profesion ? `_${c.profesion}_` : "",
+        "",
+        `Correo: ${c.correo}`,
+        `Celular: ${c.telefono}`,
+        c.ciudad ? `Ciudad: ${c.ciudad}` : "",
+        c.perfil ? `\n*Perfil personal:*\n${c.perfil}` : "",
+        c.educacion ? `\n*Educación:*\n${c.educacion}` : "",
+        c.experiencia ? `\n*Experiencia laboral:*\n${c.experiencia}` : "",
+        c.habilidades ? `\n*Habilidades:*\n${c.habilidades}` : "",
+        `\n_Generado con Mi CV · App por Ronaldo Saire_`
+      ].filter((v) => v !== "").join("\n");
+    }
+
+    function copiarTextoSeguro(texto) {
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function abrirVistaCV(cv) {
+      cvActualModal = cv;
+      const skills = (cv.habilidades || "").split(",").map((s) => s.trim()).filter(Boolean);
+
+      $("printArea").innerHTML = `
+        <div class="cv-hoja-head">
+          <div class="avatar">
+            ${cv.foto ? `<img src="${esc(cv.foto)}" alt="Foto">` : esc(iniciales(cv.nombre))}
+          </div>
+          <div>
+            <h2>${esc(cv.nombre)}</h2>
+            <div class="cv-hoja-cargo">${esc(cv.profesion) || "Currículum Vitae"}</div>
+          </div>
+        </div>
+        <div class="cv-hoja-contacto">
+          <span><strong>Correo:</strong> ${esc(cv.correo)}</span>
+          <span><strong>Celular:</strong> ${esc(cv.telefono)}</span>
+          ${cv.ciudad ? `<span><strong>Ciudad:</strong> ${esc(cv.ciudad)}</span>` : ""}
+        </div>
+        <div class="cv-hoja-body">
+          ${cv.perfil ? `<div class="cv-sec"><h4>Perfil personal</h4><p>${esc(cv.perfil)}</p></div>` : ""}
+          ${cv.educacion ? `<div class="cv-sec"><h4>Educación</h4><p>${esc(cv.educacion)}</p></div>` : ""}
+          ${cv.experiencia ? `<div class="cv-sec"><h4>Experiencia laboral</h4><p>${esc(cv.experiencia)}</p></div>` : ""}
+          ${skills.length ? `
+            <div class="cv-sec">
+              <h4>Habilidades</h4>
+              <div class="chips">${skills.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>
+            </div>
+          ` : ""}
+        </div>
+        <div class="cv-hoja-foot">Generado con Mi CV · App por Ronaldo Saire</div>
+      `;
+
+      $("modalCV").classList.add("abierto");
+    }
+
+    $("btnCerrarCV").addEventListener("click", () => $("modalCV").classList.remove("abierto"));
+    $("modalCV").addEventListener("click", (e) => {
+      if (e.target === $("modalCV")) $("modalCV").classList.remove("abierto");
+    });
+
+    $("btnCompartir").addEventListener("click", async () => {
+      if (!cvActualModal) return;
+      const texto = textoFormateadoCV(cvActualModal);
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `CV - ${cvActualModal.nombre}`,
+            text: texto
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      if (copiarTextoSeguro(texto)) {
+        aviso("Tu dispositivo no admite compartir directo. CV copiado al portapapeles.");
+      } else {
+        aviso("No se pudo compartir ni copiar el texto.", true);
+      }
+    });
+
+    $("btnCopiar").addEventListener("click", () => {
+      if (!cvActualModal) return;
+      const texto = textoFormateadoCV(cvActualModal);
+      if (copiarTextoSeguro(texto)) {
+        aviso("Currículum copiado al portapapeles.");
+      } else {
+        aviso("No se pudo copiar el texto.", true);
+      }
+    });
+
+    $("btnImprimir").addEventListener("click", () => {
+      window.print();
+    });
+
+    /* ====== INICIALIZACIÓN ====== */
+    actualizarContadorTel();
+    pintarPreviewFoto();
+  </script>
 </body>
 </html>
