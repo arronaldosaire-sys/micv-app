@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Mi CV</title>
+<style>
+:root{
+  --tinta:#14213d; --papel:#ffffff; --fondo:#eef0f4; --acento:#fca311;
+  --texto:#1d2433; --suave:#667085; --linea:#d9dde5; --error:#b42318; --ok:#12805c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);
+  display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+header{background:var(--tinta);color:#fff;padding:18px 20px 16px}
+header h1{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;letter-spacing:.2px}
+header p{font-size:13px;opacity:.75;margin-top:2px}
+#aviso{display:none;background:#fff4e0;color:#7a4a00;border-bottom:2px solid var(--acento);padding:10px 20px;font-size:13px;line-height:1.4}
+main{flex:1;overflow-y:auto;padding:16px 16px 24px;-webkit-overflow-scrolling:touch}
+section[hidden]{display:none}
+.tarjeta{background:var(--papel);border-radius:10px;padding:16px;margin-bottom:14px;border:1px solid var(--linea)}
+.tarjeta h2{font-family:Georgia,serif;font-size:17px;margin-bottom:12px;color:var(--tinta)}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px;color:var(--tinta)}
+label:first-of-type{margin-top:0}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--linea);border-radius:8px;background:#fff;color:var(--texto)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acento);outline-offset:1px;border-color:var(--tinta)}
+.ayuda{font-size:12px;color:var(--suave);margin-top:4px}
+.fila{display:flex;gap:10px}
+.fila>div{flex:1;min-width:0}
+.botones{display:flex;gap:10px;margin-top:16px}
+button{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:8px;padding:13px 16px;cursor:pointer}
+.primario{background:var(--tinta);color:#fff;flex:1}
+.primario:active{background:#0c1528}
+.secundario{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta)}
+.peligro{background:#fff;color:var(--error);border:1.5px solid var(--error)}
+button:disabled{opacity:.55}
+.cv{border-left:5px solid var(--acento)}
+.cv .nombre{font-family:Georgia,serif;font-size:18px;color:var(--tinta)}
+.cv .cargo{color:var(--suave);font-size:14px;margin-top:2px}
+.cv .contacto{font-size:13px;margin-top:8px;line-height:1.5;word-break:break-word}
+.cv .detalle{margin-top:10px;font-size:14px;line-height:1.5;display:none;border-top:1px solid var(--linea);padding-top:10px}
+.cv.abierto .detalle{display:block}
+.cv .detalle h3{font-size:13px;color:var(--tinta);margin:10px 0 2px}
+.cv .detalle h3:first-child{margin-top:0}
+.cv .detalle p{white-space:pre-wrap}
+.cv .acciones{display:flex;gap:8px;margin-top:12px}
+.cv .acciones button{padding:9px 14px;font-size:14px}
+.vacio{text-align:center;color:var(--suave);padding:36px 12px;font-size:15px;line-height:1.5}
+nav{display:flex;background:var(--papel);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border-radius:0;color:var(--suave);padding:14px 8px;border-top:3px solid transparent}
+nav button.activo{color:var(--tinta);border-top-color:var(--acento)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--tinta);color:#fff;
+  padding:12px 14px;border-radius:8px;font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.ver{opacity:1}
+#toast.error{background:var(--error)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mi CV</h1>
+  <p>Registro de currículum vitae</p>
+</header>
+<div id="aviso">Falta configurar Firebase. Pega tus datos en <b>firebaseConfig</b> dentro de index.html.</div>
+
+<main>
+  <section id="vistaRegistro">
+    <form id="formCV" class="tarjeta" autocomplete="off" novalidate>
+      <h2 id="tituloForm">Nuevo currículum</h2>
+
+      <label for="nombre">Nombre completo *</label>
+      <input id="nombre" type="text" placeholder="Ej. Ana Quispe Mamani" maxlength="80">
+
+      <label for="profesion">Profesión o cargo</label>
+      <input id="profesion" type="text" placeholder="Ej. Técnico en Desarrollo de Sistemas" maxlength="80">
+
+      <div class="fila">
+        <div>
+          <label for="correo">Correo *</label>
+          <input id="correo" type="email" inputmode="email" placeholder="correo@ejemplo.com" maxlength="80">
+        </div>
+        <div>
+          <label for="telefono">Celular *</label>
+          <input id="telefono" type="tel" inputmode="tel" placeholder="9XXXXXXXX" maxlength="15">
+        </div>
+      </div>
+
+      <label for="ciudad">Ciudad</label>
+      <input id="ciudad" type="text" placeholder="Ej. Sicuani, Cusco" maxlength="60">
+
+      <label for="perfil">Perfil personal</label>
+      <textarea id="perfil" placeholder="Cuéntanos quién eres en 2 o 3 líneas" maxlength="400"></textarea>
+
+      <label for="educacion">Educación</label>
+      <textarea id="educacion" placeholder="Institución, carrera y año" maxlength="400"></textarea>
+
+      <label for="experiencia">Experiencia laboral</label>
+      <textarea id="experiencia" placeholder="Lugar, puesto y periodo" maxlength="600"></textarea>
+
+      <label for="habilidades">Habilidades</label>
+      <input id="habilidades" type="text" placeholder="Ej. PHP, MySQL, Excel, trabajo en equipo" maxlength="200">
+      <p class="ayuda">Sepáralas con comas.</p>
+
+      <div class="botones">
+        <button type="button" id="btnCancelar" class="secundario" hidden>Cancelar</button>
+        <button type="submit" id="btnGuardar" class="primario">Guardar currículum</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="vistaLista" hidden>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<nav>
+  <button id="tabRegistro" class="activo" type="button">Registrar</button>
+  <button id="tabLista" type="button">Mis currículums</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, push, get, update, remove }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* ====== 1) PEGA AQUÍ LA CONFIGURACIÓN DE TU PROYECTO FIREBASE ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyCXQC2_aMLKsNZHfanRlrrdsnWvvxKVgwU",
+  authDomain: "micv-a2a8f.firebaseapp.com",
+  databaseURL: "https://micv-a2a8f-default-rtdb.firebaseio.com",
+  projectId: "micv-a2a8f",
+  storageBucket: "micv-a2a8f.firebasestorage.app",
+  messagingSenderId: "702068121543",
+  appId: "1:702068121543:web:14a4a42affd635bc3343e2"
+};
+/* =================================================================== */
+
+const configurado = !firebaseConfig.apiKey.startsWith("PEGA");
+let db = null;
+if (configurado) {
+  db = getDatabase(initializeApp(firebaseConfig));
+} else {
+  document.getElementById("aviso").style.display = "block";
+}
+
+const $ = (id) => document.getElementById(id);
+const campos = ["nombre","profesion","correo","telefono","ciudad","perfil","educacion","experiencia","habilidades"];
+let editandoId = null;
+let cache = [];
+
+function aviso(texto, esError){
+  const t = $("toast");
+  t.textContent = texto;
+  t.className = "ver" + (esError ? " error" : "");
+  clearTimeout(aviso.id);
+  aviso.id = setTimeout(() => t.className = "", 2600);
+}
+
+function esc(s){
+  const d = document.createElement("div");
+  d.textContent = s ?? "";
+  return d.innerHTML;
+}
+
+function mostrar(vista){
+  $("vistaRegistro").hidden = vista !== "registro";
+  $("vistaLista").hidden = vista !== "lista";
+  $("tabRegistro").classList.toggle("activo", vista === "registro");
+  $("tabLista").classList.toggle("activo", vista === "lista");
+  if (vista === "lista") cargarLista();
+  document.querySelector("main").scrollTop = 0;
+}
+
+function leerFormulario(){
+  const datos = {};
+  campos.forEach(c => datos[c] = $(c).value.trim());
+  return datos;
+}
+
+function limpiarFormulario(){
+  campos.forEach(c => $(c).value = "");
+  editandoId = null;
+  $("tituloForm").textContent = "Nuevo currículum";
+  $("btnGuardar").textContent = "Guardar currículum";
+  $("btnCancelar").hidden = true;
+}
+
+function validar(d){
+  if (!d.nombre) return "Escribe tu nombre completo.";
+  if (!/^\S+@\S+\.\S+$/.test(d.correo)) return "Escribe un correo válido.";
+  if (d.telefono.replace(/\D/g,"").length < 7) return "Escribe un celular válido.";
+  return null;
+}
+
+$("formCV").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!configurado) return aviso("Primero configura Firebase en index.html.", true);
+  const datos = leerFormulario();
+  const error = validar(datos);
+  if (error) return aviso(error, true);
+
+  const btn = $("btnGuardar");
+  btn.disabled = true;
+  try {
+    if (editandoId) {
+      await update(ref(db, "curriculums/" + editandoId), datos);
+      aviso("Currículum actualizado.");
+    } else {
+      await push(ref(db, "curriculums"), { ...datos, creado: Date.now() });
+      aviso("Currículum guardado.");
+    }
+    limpiarFormulario();
+    mostrar("lista");
+  } catch (err) {
+    console.error(err);
+    aviso("No se pudo guardar. Revisa tu conexión y las reglas de la base de datos.", true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("btnCancelar").addEventListener("click", () => { limpiarFormulario(); mostrar("lista"); });
+$("tabRegistro").addEventListener("click", () => mostrar("registro"));
+$("tabLista").addEventListener("click", () => mostrar("lista"));
+
+async function cargarLista(){
+  const cont = $("lista");
+  if (!configurado){
+    cont.innerHTML = '<div class="vacio">Configura Firebase para ver los currículums guardados.</div>';
+    return;
+  }
+  cont.innerHTML = '<div class="vacio">Cargando…</div>';
+  try {
+    const snap = await get(ref(db, "curriculums"));
+    const datos = snap.val() || {};
+    cache = Object.entries(datos).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.creado || 0) - (a.creado || 0));
+    pintarLista();
+  } catch (err) {
+    console.error(err);
+    cont.innerHTML = '<div class="vacio">No se pudo cargar la lista. Revisa tu conexión y las reglas de la base de datos.</div>';
+  }
+}
+
+function pintarLista(){
+  const cont = $("lista");
+  if (!cache.length){
+    cont.innerHTML = '<div class="vacio">Aún no hay currículums.<br>Registra el primero en la pestaña Registrar.</div>';
+    return;
+  }
+  cont.innerHTML = cache.map(c => `
+    <article class="tarjeta cv" data-id="${esc(c.id)}">
+      <div class="nombre">${esc(c.nombre)}</div>
+      <div class="cargo">${esc(c.profesion) || "Sin profesión indicada"}</div>
+      <div class="contacto">${esc(c.correo)}<br>${esc(c.telefono)}${c.ciudad ? " · " + esc(c.ciudad) : ""}</div>
+      <div class="detalle">
+        ${c.perfil ? `<h3>Perfil</h3><p>${esc(c.perfil)}</p>` : ""}
+        ${c.educacion ? `<h3>Educación</h3><p>${esc(c.educacion)}</p>` : ""}
+        ${c.experiencia ? `<h3>Experiencia</h3><p>${esc(c.experiencia)}</p>` : ""}
+        ${c.habilidades ? `<h3>Habilidades</h3><p>${esc(c.habilidades)}</p>` : ""}
+      </div>
+      <div class="acciones">
+        <button class="secundario" data-accion="ver">Ver más</button>
+        <button class="secundario" data-accion="editar">Editar</button>
+        <button class="peligro" data-accion="borrar">Eliminar</button>
+      </div>
+    </article>`).join("");
+}
+
+$("lista").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-accion]");
+  if (!btn) return;
+  const tarjeta = btn.closest(".cv");
+  const id = tarjeta.dataset.id;
+  const cv = cache.find(x => x.id === id);
+
+  if (btn.dataset.accion === "ver"){
+    const abierto = tarjeta.classList.toggle("abierto");
+    btn.textContent = abierto ? "Ver menos" : "Ver más";
+  }
+  if (btn.dataset.accion === "editar"){
+    campos.forEach(c => $(c).value = cv[c] || "");
+    editandoId = id;
+    $("tituloForm").textContent = "Editar currículum";
+    $("btnGuardar").textContent = "Actualizar currículum";
+    $("btnCancelar").hidden = false;
+    mostrar("registro");
+  }
+  if (btn.dataset.accion === "borrar"){
+    if (!confirm("¿Eliminar el currículum de " + cv.nombre + "?")) return;
+    try {
+      await remove(ref(db, "curriculums/" + id));
+      cache = cache.filter(x => x.id !== id);
+      pintarLista();
+      aviso("Currículum eliminado.");
+    } catch (err) {
+      console.error(err);
+      aviso("No se pudo eliminar.", true);
+    }
+  }
+});
+</script>
+</body>
+</html>
